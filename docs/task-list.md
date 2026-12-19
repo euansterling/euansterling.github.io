@@ -115,8 +115,8 @@
   - [x] PC, 태블릿, 모바일 반응형 레이아웃 확인
 - [x] `docs/migration-notes.md` 최종 정리 (트러블슈팅 내역 및 계획 대비 변경점 마감)
 - [x] `git status`, `git diff`, `git diff --check`로 공백·패치 오류 최종 점검
-- [ ] `upgrade/v7` 브랜치 커밋 (`chore: migrate to AstroPaper v7.2.1`)
-- [ ] `git merge -s ours main`으로 기존 이력 연결 후 `main` 브랜치로 fast-forward 병합
+- [x] `upgrade/v7` 브랜치 커밋 (`chore: migrate to AstroPaper v7.2.1`)
+- [x] `git merge -s ours main`으로 기존 이력 연결 후 `main` 브랜치로 fast-forward 병합
 - [ ] 최종 확인 후 `origin main` 푸시 및 GitHub Pages 배포 결과 확인
 
 ---
@@ -130,4 +130,4 @@
 | Phase 2 브랜치 구성 및 파일 이관 | 완료 | 개인 포스트와 리소스 이관 완료 |
 | Phase 3 설정·콘텐츠·기능·스타일 이식 | 완료 | 빌드 및 로컬 화면 검증을 Phase 5에 포함하여 완료 |
 | Phase 4 Skills 및 공통 규칙 작성 | 완료 | 재사용 가능한 업그레이드/스타일 절차와 프로젝트 규칙 추가 |
-| Phase 5 검증 및 main 반영 | 대기 | Push 및 배포 전 최종 검증 |
+| Phase 5 검증 및 main 반영 | 진행 중 | 로컬 커밋·병합 완료, 원격 푸시 및 배포 확인 대기 |
