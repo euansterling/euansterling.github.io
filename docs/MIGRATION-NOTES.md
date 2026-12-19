@@ -65,3 +65,12 @@
 - 동적 OG 이미지는 기존 Google Sans Code 폰트를 유지함
 - 라이트/다크 `--unimportant` 색상 토큰을 최신 `theme.css`로 이관함
 - 제목·문단·목록 간격과 불필요한 블록 흐림 스타일을 v7의 `typography.css` 구조로 이식함
+
+## Phase 4 프로젝트 규칙 및 Skills
+
+- 루트 `AGENTS.md`에 Node/pnpm 버전, 소스 위치, 커스텀 영역, Git 안전성, 검증 명령을 기록함
+- `.agents/skills/astro-paper-upgrade/`에 업그레이드 조사·커스터마이징 감사·단계별 이관·검증 절차를 작성함
+- 업그레이드 Skill의 참조 문서에는 5.x → 7.x 구조 차이와 검증 매트릭스를 기록함
+- `.agents/skills/astro-paper-style/`에 디자인 토큰 분석·반응형·다크모드 QA 절차를 작성함
+- 스타일 Skill의 참조 문서에는 현재 한글 폰트, 커스텀 컬러 토큰, QA 최소 범위를 기록함
+- Phase 4 작업은 기존 작업 트리에 있던 설정·콘텐츠·스타일 변경을 덮어쓰지 않고 문서와 신규 `.agents/` 경로에만 적용함

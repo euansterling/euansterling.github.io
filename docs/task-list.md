@@ -84,11 +84,11 @@
 
 ## Phase 4. 재사용 가능한 Skills 및 `AGENTS.md` 작성
 
-- [ ] 루트 `AGENTS.md` 작성 (공통 프로젝트 규칙, 컨벤션, 커스텀 영역 안내)
-- [ ] `.agents/skills/astro-paper-upgrade/` 작성:
+- [x] 루트 `AGENTS.md` 작성 (공통 프로젝트 규칙, 컨벤션, 커스텀 영역 안내)
+- [x] `.agents/skills/astro-paper-upgrade/` 작성:
   - `SKILL.md` (버전 조사, 커스터마이징 감사/추출, 단계별 마이그레이션, 빌드·검증 절차)
   - `references/` (업그레이드 참고 자료, 5.x → 7.x 주요 변경점)
-- [ ] `.agents/skills/astro-paper-style/` 작성:
+- [x] `.agents/skills/astro-paper-style/` 작성:
   - `SKILL.md` (기존 디자인/토큰 분석, 반응형·다크모드 QA 절차)
   - `references/` (디자인 가이드, 컬러/타이포그래피 커스텀 규칙)
 
@@ -123,5 +123,5 @@
 | Phase 1 1차 Diff | 완료 | 문서 및 `docs/custom.diff` 작성 완료 |
 | Phase 2 브랜치 구성 및 파일 이관 | 완료 | 개인 포스트와 리소스 이관 완료 |
 | Phase 3 설정·콘텐츠·기능·스타일 이식 | 진행 중 | 빌드 검증까지 완료, 실제 화면 검증은 Phase 5 |
-| Phase 4 Skills 및 공통 규칙 작성 | 대기 | 다음 작업 |
+| Phase 4 Skills 및 공통 규칙 작성 | 완료 | 재사용 가능한 업그레이드/스타일 절차와 프로젝트 규칙 추가 |
 | Phase 5 검증 및 main 반영 | 대기 | Push 및 배포 전 최종 검증 |
