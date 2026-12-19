@@ -23,13 +23,15 @@ Use this skill for visual, typography, color, spacing, dark-mode, or responsive-
 
 2. **Extract design decisions**
    - Record colors, typography, spacing, borders, radii, breakpoints, and interaction states.
+   - 커스텀 CSS나 비표준 컴포넌트 클래스에는 원인/문제와 오버라이드가 필요한 이유를 설명하는 한국어 주석을 추가한다.
    - Preserve light/dark values as CSS variables in `theme.css`.
    - Keep prose-specific overrides in `typography.css`.
    - Keep global primitives and utilities in `global.css`.
 
 3. **Implement surgically**
    - Prefer existing Tailwind utilities and CSS variables over arbitrary duplicate values.
-   - Preserve `Noto Serif KR` for Korean application text unless the target explicitly replaces it.
+   - Preserve the existing generic `font-serif` application font unless the user explicitly requests a Korean web font.
+   - Use `Noto Serif KR` only for dynamic OG image generation where Korean glyph coverage is required.
    - Preserve accessible contrast and focus-visible styles.
    - Keep custom behavior in `src/custom/` only when it is document/layout injected behavior.
 
@@ -41,8 +43,8 @@ Use this skill for visual, typography, color, spacing, dark-mode, or responsive-
    - Verify View Transitions, external-link behavior, Giscus theme synchronization, and keyboard focus where affected.
 
 5. **Document deviations**
-   - Update `docs/MIGRATION-NOTES.md` for migration-wide style decisions.
-   - Update `docs/CUSTOMIZATIONS.md` when a style customization is added or reclassified.
+   - Update `docs/migration-notes.md` for migration-wide style decisions.
+   - Update `docs/customizations.md` when a style customization is added or reclassified.
 
 ## Safety rules
 

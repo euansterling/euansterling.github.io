@@ -28,7 +28,14 @@ const { Content } = await render(about);
 
   <Breadcrumb />
 
-  <Main pageTitle={about.data.title} class="app-prose">
+  <!--
+    커스텀 app-prose 텍스트 상속 (2026-12-20).
+    원인: Tailwind Typography가 app-prose 내부의 인라인 SVG와 currentColor 요소에
+    muted prose foreground를 적용할 수 있음.
+    수정: 웹사이트의 --foreground를 명시적으로 상속하여 소개 페이지와 포스트
+    레이아웃에서 SVG 및 본문 전경색을 일관되게 유지.
+  -->
+  <Main pageTitle={about.data.title} class="app-prose text-inherit">
     <Content />
   </Main>
 

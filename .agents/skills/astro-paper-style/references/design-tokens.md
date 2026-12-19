@@ -5,20 +5,39 @@
 | File | Purpose |
 |---|---|
 | `src/styles/theme.css` | Tailwind theme registration and light/dark design tokens |
-| `src/styles/typography.css` | `.app-prose` headings, prose, tables, code, and callout spacing |
-| `src/styles/global.css` | Tailwind imports, global primitives, layout utilities, and base behavior |
+| `src/styles/typography.css` | `.app-prose` headings, prose, tables, code, and text spacing |
+| `src/styles/global.css` | Tailwind imports, global primitives, layout utilities, callout overrides |
 | `src/custom/*.astro` | Slot-specific scripts or markup that is intentionally user-owned |
+| `src/utils/transformers/fileName.js` | Custom Shiki transformer for code-block filename labels without the dot |
 
 ## Current project tokens
 
-- App font: `--font-noto-serif-kr`
-- Dynamic OG code font: `--font-google-sans-code`
+- App font: generic `font-serif` / `ui-serif` stack
+- Dynamic OG font: `Noto Serif KR`
 - Light `--unimportant`: `darkgray`
 - Dark `--unimportant`: `gray`
 - Light accent: `#006cac`
 - Dark accent: `#ff6b01`
 
 Preserve these values unless a requested design change is explicitly documented.
+
+## Callout customization
+
+- rehype-callouts uses `.callout` plus `[data-callout="type"]`.
+- The theme already provides `--rc-color-light` and `--rc-color-dark` for each default type.
+- Put common Callout shape and transparency overrides in `src/styles/global.css` after the rehype-callouts import.
+- Keep border, radius, line-height, title spacing, and content paragraph spacing common across types.
+- Mix each Callout with the common `--background` at 96:4 so the type accent stays subtle.
+- Use 24% light / 30% dark border alpha; keep title/icon accent colors for type identity.
+- Do not repeat note/warning/tip rules unless a type needs genuinely unique behavior.
+
+## Code-block filename labels
+
+- Implemented by the project-owned `src/utils/transformers/fileName.js`, not by upstream Shiki.
+- Registered from `astro.config.ts` under `markdown.shikiConfig.transformers`.
+- The label keeps `file="..."` metadata behavior and uses the `v2` badge style.
+- The previous green pseudo-element dot and `pl-4` dot padding are removed.
+- The label uses `px-3` on both sides for balanced horizontal spacing.
 
 ## Korean typography considerations
 

@@ -24,8 +24,8 @@
 
 - Deployment Node version is `24`.
 - The package engine is `>=22.23.4`.
-- The Korean font is `Noto Serif KR`.
-- The dynamic OG code retains `Google Sans Code`.
+- The website app font is the existing generic `font-serif` stack; do not apply `Noto Serif KR` to the UI without explicit approval.
+- Dynamic OG images use `Noto Serif KR` for Korean glyph coverage.
 - Giscus is implemented in `src/custom/PostEnd.astro` and follows `<html data-theme>`.
 - External-link behavior is implemented in `src/custom/BodyEnd.astro` and reruns on View Transitions.
 

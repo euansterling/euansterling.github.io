@@ -7,7 +7,14 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  /*
+   * 커스텀 앱 폰트 (2026-12-20).
+   * 원인: v7의 upstream 기본값인 Google Sans Code를 웹 UI에 적용하면
+   * 한글 제목과 볼드 텍스트가 기존보다 얇고 가볍게 보임.
+   * 수정: 기존 포크의 렌더링 방식에 맞춰 Tailwind의 일반 serif 스택을 사용하고,
+   * Noto Serif KR은 한글 글리프가 필요한 동적 OG 이미지 생성에만 제한 적용.
+   */
+  --font-app: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 /* Light theme values */
@@ -20,6 +27,7 @@
   --muted: #e6e6e6;
   --muted-foreground: #6b7280;
   --border: #ece9e9;
+  --unimportant: darkgray;
 }
 
 /* Dark theme values */
@@ -31,4 +39,5 @@
   --muted: #343f60;
   --muted-foreground: #afb9ca;
   --border: #ab4b08;
+  --unimportant: gray;
 }

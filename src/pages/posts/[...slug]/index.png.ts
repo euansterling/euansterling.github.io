@@ -28,7 +28,12 @@ export const GET: APIRoute = async ({ props, url }) => {
     return new Response(null, { status: 404, statusText: "Not found" });
   }
 
-  const fonts = fontData["--font-google-sans-code"];
+  // 커스텀 OG 폰트 (2026-12-20).
+  // 원인: 동적 OG 이미지에 한글 호환 글리프 소스가 없으면
+  // 한글 텍스트가 누락되거나 깨져 보임.
+  // 수정: 포스트 OG의 regular/bold 텍스트에 Noto Serif KR을 사용하고,
+  // 웹 문서 폰트는 src/styles/theme.css에서 독립적으로 관리함.
+  const fonts = fontData["--font-noto-serif-kr"];
   const regularFontPath = getFontPathByWeight(fonts, 400);
   const boldFontPath = getFontPathByWeight(fonts, 700);
 
@@ -172,13 +177,13 @@ export const GET: APIRoute = async ({ props, url }) => {
       embedFont: true,
       fonts: [
         {
-          name: "Google Sans Code",
+          name: "Noto Serif KR",
           data: regularData,
           weight: 400,
           style: "normal",
         },
         {
-          name: "Google Sans Code",
+          name: "Noto Serif KR",
           data: boldData,
           weight: 700,
           style: "normal",

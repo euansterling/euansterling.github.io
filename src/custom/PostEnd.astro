@@ -8,4 +8,120 @@ import type { CollectionEntry } from "astro:content";
 type Props = {
   post: CollectionEntry<"posts">;
 };
+
+const giscus = {
+  repo: "euansterling/euansterling.github.io",
+  repoId: "R_kgDOO3oMOw",
+  category: "Comments",
+  categoryId: "DIC_kwDOO3oMO84Crntq",
+  mapping: "pathname",
+  strict: "1",
+  reactionsEnabled: "1",
+  emitMetadata: "0",
+  inputPosition: "bottom",
+  lang: "en",
+  loading: "lazy",
+};
+
+const themes = {
+  light: "light_protanopia",
+  dark: "dark",
+};
+
+const config = JSON.stringify({ giscus, themes });
 ---
+
+<div id="giscus-comments" class="giscus mt-8" data-config={config}></div>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const ORIGIN = "https://giscus.app";
+    const BOX_ID = "giscus-comments";
+
+    const box = document.getElementById(BOX_ID);
+    if (!box) return;
+
+    const { giscus } = JSON.parse(box.dataset.config);
+
+    // 현재 사이트 테마(<html data-theme>)에 맞는 Giscus 테마 이름
+    const pickTheme = targetBox => {
+      const { themes } = JSON.parse(targetBox.dataset.config);
+      return document.documentElement.dataset.theme === "dark"
+        ? themes.dark
+        : themes.light;
+    };
+
+    // 이미 떠 있는 댓글 창에 테마를 알린다
+    const sendTheme = (frame, targetBox) => {
+      if (!frame?.isConnected || !targetBox) return;
+
+      frame.contentWindow?.postMessage(
+        {
+          giscus: {
+            setConfig: {
+              theme: pickTheme(targetBox),
+            },
+          },
+        },
+        ORIGIN
+      );
+    };
+
+    // 1. Giscus client.js 생성
+    const script = document.createElement("script");
+    script.src = `${ORIGIN}/client.js`;
+
+    for (const [key, value] of Object.entries(giscus)) {
+      const kebab = key.replace(/[A-Z]/g, c => "-" + c.toLowerCase());
+      script.setAttribute(`data-${kebab}`, value);
+    }
+
+    script.setAttribute("data-theme", pickTheme(box));
+    script.crossOrigin = "anonymous";
+    script.async = true;
+
+    // 2. iframe 생성 감지 → 로딩 완료 후 최신 테마로 한 번 더 동기화
+    const iframeObserver = new MutationObserver(() => {
+      const frame = box.querySelector("iframe.giscus-frame");
+      if (!frame) return;
+
+      iframeObserver.disconnect();
+
+      frame.addEventListener(
+        "load",
+        () => {
+          const currentBox = document.getElementById(BOX_ID);
+          if (currentBox?.contains(frame)) {
+            sendTheme(frame, currentBox);
+          }
+        },
+        { once: true }
+      );
+    });
+
+    iframeObserver.observe(box, {
+      childList: true,
+      subtree: true,
+    });
+
+    // 3. 사이트 테마 변경 감지 (전체 페이지에서 한 번만 등록)
+    if (!window.__giscusThemeObserver) {
+      window.__giscusThemeObserver = new MutationObserver(() => {
+        const currentBox = document.getElementById(BOX_ID);
+        const frame = currentBox?.querySelector("iframe.giscus-frame");
+
+        if (currentBox && frame) {
+          sendTheme(frame, currentBox);
+        }
+      });
+
+      window.__giscusThemeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+    }
+
+    // 4. 기존 iframe 및 스크립트를 교체하고 새 Giscus 로딩
+    box.replaceChildren(script);
+  })();
+</script>

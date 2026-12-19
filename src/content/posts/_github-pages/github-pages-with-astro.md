@@ -27,8 +27,6 @@ Astro, Themes, GitHub Pages 배포, 그리고 Plugins
   </figcaption>  
 </figure>
 
-## Table of contents
-
 ## Astro
 
 [https://docs.astro.build/](https://docs.astro.build/)
@@ -37,14 +35,12 @@ Astro, Themes, GitHub Pages 배포, 그리고 Plugins
 **Content driven (Islands), UI agnostic, Server first, Zero JS, ..** \
 v5.9.2 (2024.12-)
 
-<aside class='callout'>
-📖 Islands architecture :
-
-- _Katie Sylor-Miller, “component island”, 2019_
-- _Jason Miller, Islands Architecture, 2020.8, [https://jasonformat.com/islands-architecture/](https://jasonformat.com/islands-architecture/)_
-- 서버에서 HTML을 렌더링하고, 매우 동적인 영역 주위에 플레이스홀더나 슬롯을 두어 선택적으로 상호작용을 한다. — “_Separate Hydration_”
-- 컴포넌트에 `client:`, `server:` directives를 사용하여 구분한다.
-</aside>
+> [!note] Islands architecture
+>
+> - _Katie Sylor-Miller, “component island”, 2019_
+> - _Jason Miller, Islands Architecture, 2020.8, [https://jasonformat.com/islands-architecture/](https://jasonformat.com/islands-architecture/)_
+> - 서버에서 HTML을 렌더링하고, 매우 동적인 영역 주위에 플레이스홀더나 슬롯을 두어 선택적으로 상호작용을 한다. — “_Separate Hydration_”
+> - 컴포넌트에 `client:`, `server:` directives를 사용하여 구분한다.
 
 ### Install
 
@@ -83,20 +79,18 @@ npm run dev
 └── tsconfig.json
 ```
 
-<aside class='callout'>
-❗ <code>npm create astro@latest -- --template example</code> :
+> [!warning] Astro 프로젝트 생성 예시
+>
+> <code>npm create astro@latest -- --template example</code>
+>
+> 테마에 따라 구성이 달라질 수 있다. \
+> — Astro에서 예약된 유일한 디렉터리는 src/pages/뿐이다. 따라서 다른 모든 디렉터리는 사용자가 재구성할 수 있다.
 
-테마에 따라 구성이 달라질 수 있다. \
-— Astro에서 예약된 유일한 디렉터리는 src/pages/뿐이다. 따라서 다른 모든 디렉터리는 사용자가 재구성할 수 있다.
-
-</aside>
-
-<aside class='callout'>
-❗ Astro action은 사용자의 패키지 관리자 (npm, yarn, pnpm, bun, ..) 를 감지하기 위해 잠금 파일을 스캔한다. 따라서 lock 파일을 커밋해야 한다.
-
-— GitHub Pages에서는 이를 무시하는 듯 하다. 명시적으로 GitHub Actions를 설정해주어야 한다.
-
-</aside>
+> [!warning] Astro Action과 패키지 관리자
+>
+> Astro action은 사용자의 패키지 관리자 (npm, yarn, pnpm, bun, ..) 를 감지하기 위해 잠금 파일을 스캔한다. 따라서 lock 파일을 커밋해야 한다.
+>
+> — GitHub Pages에서는 이를 무시하는 듯 하다. 명시적으로 GitHub Actions를 설정해주어야 한다.
 
 ### Deploy to GitHub Pages
 

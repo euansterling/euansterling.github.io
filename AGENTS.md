@@ -34,11 +34,13 @@ Do not move custom behavior into upstream component files unless the component i
 
 ## Editing and Git Safety
 
+- 커스텀 스타일이나 비표준 스타일 오버라이드 위에는 간결한 한국어 주석을 반드시 추가한다. 원인/문제와 수정 목적 또는 트레이드오프를 함께 설명한다.
+- 주석은 영향받는 클래스나 블록 범위에만 달고, 변경하지 않은 upstream 스타일에는 주석을 추가하지 않는다.
 - Inspect `git status` and `git diff` before editing.
 - Preserve pre-existing working-tree changes; never reset or restore files merely to clean unrelated work.
 - Use surgical diffs and avoid renaming or deleting files outside the stated task.
 - Never commit secrets. The Google verification value belongs in the public config, not in `.env`.
-- Add migration decisions to `docs/MIGRATION-NOTES.md` and inventory material to `docs/CUSTOMIZATIONS.md` when applicable.
+- Add migration decisions to `docs/migration-notes.md` and inventory material to `docs/customizations.md` when applicable.
 
 ## Validation
 

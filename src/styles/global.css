@@ -37,3 +37,53 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+/*
+ * 커스텀 Callout 스타일 (2026-12-20).
+ * 원인:
+ * - rehype-callouts Obsidian 테마는 테두리 없음, 4px radius, 1.3 line-height,
+ *   타입별 색상 10% 배경을 기본값으로 사용함.
+ * - 블록 간 경계가 약하고 한글/라틴 혼합 본문에서 줄간격이 빽빽하게 보임.
+ * 수정 방향:
+ * - note, warning, tip 등 패키지가 제공하는 --rc-color-light / --rc-color-dark
+ *   데이터는 그대로 사용하므로 data-callout 타입을 각각 열거하지 않아도 됨.
+ * - 1px 테두리와 8px radius로 블록 경계를 명확하게 구분.
+ * - 1.7 line-height와 8px 본문 단락 간격으로 가독성을 높임.
+ * - 배경은 타입별 형광색을 직접 쓰지 않고 본문 surface인 --background와
+ *   타입별 색을 96:4로 혼합하여 각 Callout이 서로 튀지 않게 표현.
+ * - 라이트 테두리 알파 24%, 다크 테두리 알파 30%로 명암 대비를 낮춘다.
+ * 이 규칙은 rehype-callouts import 이후에 로드되도록 global.css에서
+ * .app-prose .callout 선택자를 사용하며 패키지 기본값을 덮어씀.
+ */
+.app-prose .callout {
+  border: 1px solid
+    rgb(from var(--rc-color-light, var(--rc-color-default, #888)) r g b / 0.24);
+  border-radius: 0.5rem;
+  line-height: 1.7;
+  background: color-mix(
+    in srgb,
+    var(--background) 96%,
+    var(--rc-color-light, var(--rc-color-default, #888)) 4%
+  );
+  mix-blend-mode: normal;
+}
+
+.app-prose .callout .callout-title {
+  align-items: center;
+  line-height: 1.4;
+}
+
+.app-prose .callout .callout-content :is(p, ul, ol) {
+  margin-block: 0.5rem;
+}
+
+html[data-theme="dark"] .app-prose .callout {
+  border-color: rgb(
+    from var(--rc-color-dark, var(--rc-color-default, #888)) r g b / 0.3
+  );
+  background: color-mix(
+    in srgb,
+    var(--background) 96%,
+    var(--rc-color-dark, var(--rc-color-default, #888)) 4%
+  );
+}

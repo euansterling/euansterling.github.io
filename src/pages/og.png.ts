@@ -6,7 +6,12 @@ import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import config from "@/config";
 
 export const GET: APIRoute = async context => {
-  const fonts = fontData["--font-google-sans-code"];
+  // 커스텀 OG 폰트 (2026-12-20).
+  // 원인: 기존 폰트 설정으로 동적 OG 이미지를 생성하면 한글 글리프가 깨질 수 있음.
+  // 수정: OG 출력에만 Noto Serif KR을 로드함.
+  // 웹 UI는 src/styles/theme.css의 일반 serif 스택을 사용하므로
+  // OG 폰트와 문서 브라우저 폰트를 분리하여 관리함.
+  const fonts = fontData["--font-noto-serif-kr"];
   const regularFontPath = getFontPathByWeight(fonts, 400);
   const boldFontPath = getFontPathByWeight(fonts, 700);
 
@@ -35,7 +40,7 @@ export const GET: APIRoute = async context => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontFamily: "Google Sans Code",
+          fontFamily: "Noto Serif KR",
         },
         children: [
           {
@@ -154,13 +159,13 @@ export const GET: APIRoute = async context => {
       embedFont: true,
       fonts: [
         {
-          name: "Google Sans Code",
+          name: "Noto Serif KR",
           data: regularData,
           weight: 400,
           style: "normal",
         },
         {
-          name: "Google Sans Code",
+          name: "Noto Serif KR",
           data: boldData,
           weight: 700,
           style: "normal",

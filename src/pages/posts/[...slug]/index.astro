@@ -140,11 +140,19 @@ const ogImage = ogImageUrl
 
     <div class="post-body mt-8">
       <PostToc headings={tocHeadings} />
+      <!--
+        커스텀 app-prose 텍스트 상속 (2026-12-20).
+        원인: Tailwind Typography가 article 하위 요소에 muted prose foreground를
+        적용하고, 이 페이지의 인라인 SVG 로고는 fill="currentColor"를 사용함.
+        그 결과 Astro 로고가 투명하거나 회색으로 보였음.
+        수정: 웹사이트의 --foreground를 명시적으로 상속하여 라이트/다크 테마에서
+        인라인 SVG와 주변 본문의 전경색을 동일하게 맞춤.
+      -->
       <article
         id="article"
         class:list={[
           "w-full",
-          "app-prose max-w-app",
+          "app-prose max-w-app text-inherit",
           "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
         ]}
       >

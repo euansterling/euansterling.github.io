@@ -116,6 +116,46 @@
     pre {
       @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
     }
+
+    h2 {
+      @apply mt-[2.6em];
+    }
+
+    h3,
+    h4 {
+      @apply mt-[2em];
+    }
+
+    h3 + *,
+    h4 + * {
+      @apply !mt-0;
+    }
+
+    p {
+      @apply my-3;
+    }
+
+    pre {
+      @apply leading-[1.6];
+    }
+
+    ol,
+    ul {
+      @apply my-3;
+    }
+
+    li {
+      @apply my-0;
+
+      ul,
+      ol {
+        @apply !my-[0.3em];
+      }
+    }
+
+    .unimportant * {
+      color: var(--unimportant) !important;
+    }
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */

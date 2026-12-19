@@ -14,7 +14,7 @@ import {
   transformerNotationHighlight,
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
-import { transformerFileName } from "./src/utils/transformers/fileName";
+import { transformerFileName } from "./src/utils/transformers/fileName.js";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import {
   inlineTocDeprecation,
@@ -33,16 +33,14 @@ export default defineConfig({
     inlineTocDeprecation(),
   ],
   i18n: {
-    locales: ["en"],
-    defaultLocale: "en",
+    locales: ["ko"],
+    defaultLocale: "ko",
     routing: {
       prefixDefaultLocale: false,
     },
   },
   markdown: {
-    // Deprecated: the theme no longer uses remark-toc or remark-collapse. They
-    // stay in package.json so a customised config importing them still builds,
-    // and are removed in v8.
+    // The v7 pipeline uses the built-in inline TOC and rehype Callouts.
     processor: unified({
       rehypePlugins: [
         rehypeHeadingIds,
@@ -56,7 +54,8 @@ export default defineConfig({
       defaultColor: false,
       wrap: false,
       transformers: [
-        transformerFileName({ style: "v2", hideDot: false }),
+        // 커스텀 파일명 라벨을 배지형 v2로 사용하며 녹색 점은 구현에서 제외한다.
+        transformerFileName({ style: "v2" }),
         transformerNotationHighlight(),
         transformerNotationWordHighlight(),
         transformerNotationDiff({ matchAlgorithm: "v3" }),
@@ -68,12 +67,12 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "Noto Serif KR",
+      cssVariable: "--font-noto-serif-kr",
       provider: fontProviders.google(),
-      fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
+      fallbacks: ["serif"],
+      weights: [400, 600, 700],
+      styles: ["normal"],
       formats: ["woff", "ttf"],
     },
   ],

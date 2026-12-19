@@ -11,7 +11,7 @@ Use this skill for AstroPaper major or minor upgrades and for migrations between
 
 - Current branch and working-tree status.
 - Source and target AstroPaper versions or tags.
-- Existing migration documents, especially `docs/CUSTOMIZATIONS.md` and `docs/MIGRATION-NOTES.md`.
+- Existing migration documents, especially `docs/customizations.md` and `docs/migration-notes.md`.
 - Any upstream repository remote and tag availability.
 
 ## Procedure
@@ -25,13 +25,13 @@ Use this skill for AstroPaper major or minor upgrades and for migrations between
    - Verify the source tag and target tag with `git tag --list` and `git show --no-patch`.
    - Compare upstream tag-to-tag and upstream-vs-fork diffs.
    - Read Astro's required Node and integration changes from package manifests and config.
-   - Record all plan deviations in `docs/MIGRATION-NOTES.md`.
+   - Record all plan deviations in `docs/migration-notes.md`.
 
 3. **Audit customizations**
    - Separate `KEEP`, `ADAPT`, `RELOCATE`, and `DROP` items.
    - Preserve content, static assets, deployment workflows, and documents.
    - Confirm every restore path with `git ls-tree` or the filesystem before restoring it.
-   - Update `docs/CUSTOMIZATIONS.md` only with evidence from the diff or source files.
+   - Update `docs/customizations.md` only with evidence from the diff or source files.
 
 4. **Apply in phases**
    - Start from the target upstream tag or migration branch.
@@ -47,7 +47,7 @@ Use this skill for AstroPaper major or minor upgrades and for migrations between
    - Repeat the smallest failing check after a fix rather than restoring a broad area.
 
 6. **Close the migration**
-   - Update `docs/MIGRATION-NOTES.md` with decisions, fixes, and remaining risks.
+   - Update `docs/migration-notes.md` with decisions, fixes, and remaining risks.
    - Update `docs/task-list.md` checkboxes only for verified work.
    - Report changed files and checks; do not claim a browser check was performed unless it was.
 

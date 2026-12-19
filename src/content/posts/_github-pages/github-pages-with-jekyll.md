@@ -21,8 +21,6 @@ GitHub Pages, Jekyll, 그리고 설치법 몇가지와 문서오류에 대해
   </figcaption>
 </figure>
 
-## Table of contents
-
 ## GitHub Pages
 
 [https://docs.github.com/ko/pages](https://docs.github.com/ko/pages)
@@ -62,25 +60,19 @@ GitHub Pages는 GitHub Actions를 사용하여 내부의 Jekyll 빌드를 실행
 
 </div>
 
-<aside class='callout'>
-❗Jekyll theme 관련 변경이 불가하다 :
+> [!warning] Jekyll theme 관련 변경 제한
+>
+> - [GitHub Docs Quickstart for GitHub Pages - GitHub Docs](https://docs.github.com/en/pages/quickstart#changing-the-title-and-description)
+> - [https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll)
+> - [https://github.com/skills/github-pages](https://github.com/skills/github-pages) (Step 2)
+>
+> 위 문서에서 말하는 \_config.yml 파일이 보이지 않는다.\
+> 아마도 Theme Chooser 기능 삭제 이후, 문서 업데이트를 제대로 하지 않은 듯 하다.
 
-- [GitHub Docs Quickstart for GitHub Pages - GitHub Docs](https://docs.github.com/en/pages/quickstart#changing-the-title-and-description)
-- [https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll)
-- [https://github.com/skills/github-pages](https://github.com/skills/github-pages) (Step 2)
-
-위 문서에서 말하는 \_config.yml 파일이 보이지 않는다.\
-아마도 Theme Chooser 기능 삭제 이후, 문서 업데이트를 제대로 하지 않은 듯 하다.
-
-</aside>
-
-<aside class='callout'>
-❗GitHub Pages에서 지원되는 테마는 대부분 오래되었다 (2021.7.27) :
-
-[https://pages.github.com/themes/](https://pages.github.com/themes/) — Architect, Cayman, Dinky, Hacker, Leap day, ..  
-그나마 Minima (Jekyll default theme) 는 업데이트 중이긴 하다. (2024.9.6)
-
-</aside>
+> [!warning] 오래된 GitHub Pages 테마
+>
+> [https://pages.github.com/themes/](https://pages.github.com/themes/) — Architect, Cayman, Dinky, Hacker, Leap day, ..
+> 그나마 Minima (Jekyll default theme) 는 업데이트 중이긴 하다. (2024.9.6)
 
 <div class='unimportant'>
 
@@ -117,12 +109,10 @@ npm install && npm run build
 
 게시 소스 구성을 **GitHub Actions**으로 변경하여, 미리 설치된 Jekyll 사이트를 패키징하거나 정적 HTML을 배포할 수 있다.
 
-<aside class='callout'>
-📖 GitHub Actions :
-
-- workflow를 자동화할 수 있는 도구로서 테스트, 배포(CI), 데이터수집 등을 할 수 있다. (2019.11)
-- 구조 : workflow, event, job, step, action, runner
-</aside>
+> [!note] GitHub Actions
+>
+> - workflow를 자동화할 수 있는 도구로서 테스트, 배포(CI), 데이터수집 등을 할 수 있다. (2019.11)
+> - 구조 : workflow, event, job, step, action, runner
 
 - _repository_/ Settings/ Code and automaiton - Pages/ Build and deployment/ GitHub Actions
 - [https://github.com/actions/starter-workflows/tree/main/pages](https://github.com/actions/starter-workflows/tree/main/pages)
